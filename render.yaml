@@ -14,7 +14,7 @@ services:
       - key: NODE_VERSION
         value: "20"
       - key: AI_MODELS
-        value: "gpt-5.4"
+        value: "gpt-6-luna"
       - key: AITUNNEL_API_KEY
         sync: false
       - key: OPENAI_API_KEY
