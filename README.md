@@ -108,8 +108,11 @@ For generated German grammar tasks set one AI key:
 
 - `AITUNNEL_API_KEY` or `AI_TUNNEL_API_KEY` for AI Tunnel
 - `OPENAI_API_KEY` for an OpenAI-compatible `/chat/completions` endpoint
-- optional `AI_MODELS`, for example `gpt-6-luna`
+- optional `AI_MODELS`, for example `gpt-6-luna` (the default). The next model is tried only after an immediate HTTP refusal; a timeout, an empty or an unreadable answer stops the request, because AI Tunnel bills such a call too
 - optional `OPENAI_BASE_URL` or `AI_BASE_URL` for custom gateways
+- optional `AI_REASONING_EFFORT` (default `low`, `off` to omit it): without it gpt-5/gpt-6 reason up to the token limit and answer slower than the timeout
+- optional `AI_TIMEOUT_MS` (default `90000`)
+- optional `AI_MAX_FAILURES` (default `3`) and `AI_PAUSE_MS` (default `600000`): after that many paid failures in a row the server stops calling the model for the pause, each next pause twice as long (up to 6 h); the game uses built-in questions meanwhile
 
 For ElevenLabs speech set:
 
